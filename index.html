@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>روزپیکر | وبسایت شخصی</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background:
+                radial-gradient(circle at 50% -20%, #292929 0%, #0d0d0d 40%, #050505 75%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* نور ظریف پس‌زمینه */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.035);
+            filter: blur(120px);
+            border-radius: 50%;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .welcome {
+            font-size: 15px;
+            color: #aaa;
+            margin-bottom: 25px;
+
+            opacity: 0;
+            transform: translateX(120px);
+
+            animation: slideFromRight 1s ease forwards;
+            animation-delay: .2s;
+        }
+
+        .name {
+            font-size: clamp(65px, 15vw, 170px);
+            font-weight: 800;
+            letter-spacing: -5px;
+
+            background: linear-gradient(
+                180deg,
+                #ffffff,
+                #a7a7a7
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            opacity: 0;
+            transform: translateX(150px);
+
+            animation: slideFromRight 1.2s ease forwards;
+            animation-delay: .5s;
+        }
+
+        .subtitle {
+            margin-top: 25px;
+            color: #777;
+            font-size: 16px;
+
+            opacity: 0;
+            transform: translateX(150px);
+
+            animation: slideFromRight 1s ease forwards;
+            animation-delay: .9s;
+        }
+
+        /* BODY */
+
+        main {
+            width: min(1100px, 90%);
+            margin: auto;
+            padding: 100px 0;
+        }
+
+        .section {
+            margin-bottom: 100px;
+
+            opacity: 0;
+            transform: translateX(120px);
+        }
+
+        .section.show {
+            animation: slideFromRight 1s ease forwards;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 35px;
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: "";
+            width: 45px;
+            height: 2px;
+            background: #fff;
+            display: inline-block;
+        }
+
+        .about {
+            color: #aaa;
+            line-height: 2.2;
+            font-size: 17px;
+            max-width: 750px;
+        }
+
+        /* علاقه‌مندی‌ها */
+
+        .interests {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .interest {
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 18px;
+            padding: 28px 20px;
+            text-align: center;
+
+            transition: .35s ease;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .interest:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .interest-icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .interest span:last-child {
+            color: #ddd;
+        }
+
+        /* T.H */
+
+        .th {
+            text-align: center;
+            font-size: 70px;
+            font-weight: 800;
+            color: #eee;
+
+            letter-spacing: 5px;
+        }
+
+        .th-description {
+            text-align: center;
+            color: #777;
+            margin-top: 15px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .contact-button {
+            border: none;
+            background: #fff;
+            color: #000;
+
+            padding: 15px 35px;
+            border-radius: 50px;
+
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: .3s ease;
+        }
+
+        .contact-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px rgba(255,255,255,0.15);
+        }
+
+        .instagram {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+
+            transition: .5s ease;
+
+            margin-top: 0;
+        }
+
+        .instagram.active {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 30px;
+        }
+
+        .instagram p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .instagram a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            color: #444;
+            font-size: 12px;
+        }
+
+        /* انیمیشن ورود از راست */
+
+        @keyframes slideFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(120px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* موبایل */
+
+        @media (max-width: 600px) {
+
+            .name {
+                font-size: 70px;
+                letter-spacing: -3px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            main {
+                padding: 70px 0;
+            }
+
+            .interests {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .interest {
+                padding: 22px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="welcome">
+            به وبسایت من خوش آمدید
+        </div>
+
+        <h1 class="name">
+            روزپیکر
+        </h1>
+
+        <div class="subtitle">
+            جایی برای آشنایی بیشتر با من
+        </div>
+
+    </header>
+
+
+    <!-- BODY -->
+
+    <main>
+
+        <!-- T.H -->
+
+        <section class="section">
+
+            <div class="th">
+                T.h
+            </div>
+
+            <div class="th-description">
+                بخشی از دنیای من
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                درباره من
+            </h2>
+
+            <p class="about">
+                به وبسایت شخصی من خوش آمدید.
+                اینجا گوشه‌ای کوچک از علایق، دنیای فکری و چیزهایی است
+                که برای من جذاب هستند.
+            </p>
+
+        </section>
+
+
+        <!-- INTERESTS -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                علاقه‌مندی‌ها
+            </h2>
+
+            <div class="interests">
+
+                <div class="interest">
+                    <span class="interest-icon">🤖</span>
+                    <span>هوش مصنوعی (AI)</span>
+                </div>
+
+                <div class="interest">
+                    <span class="interest-icon">🎭</span>
+                    <span>تئاتر</span>
+                </div>
+
+                <div class="interest">
+                    <span class="interest-icon">🥊</span>
+                    <span>بوکس</span>
+                </div>
+
+                <div class="interest">
+                    <span class="interest-icon">📚</span>
+                    <span>کتاب</span>
+                </div>
+
+                <div class="interest">
+                    <span class="interest-icon">🎵</span>
+                    <span>موسیقی</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <button
+            class="contact-button"
+            id="contactButton"
+        >
+            ارتباط با من
+        </button>
+
+
+        <div
+            class="instagram"
+            id="instagram"
+        >
+
+            <p>
+                اینستاگرام من
+            </p>
+
+            <a
+                href="https://instagram.com/itsmahdiye88"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                @itsmahdiye88
+            </a>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2026 روزپیکر
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        /* دکمه ارتباط با من */
+
+        const contactButton =
+            document.getElementById("contactButton");
+
+        const instagram =
+            document.getElementById("instagram");
+
+
+        contactButton.addEventListener("click", () => {
+
+            instagram.classList.toggle("active");
+
+        });
+
+
+        /* انیمیشن بخش‌های صفحه هنگام اسکرول */
+
+        const sections =
+            document.querySelectorAll(".section");
+
+
+        const observer =
+            new IntersectionObserver(
+
+                (entries) => {
+
+                    entries.forEach((entry) => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("show");
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.15
+                }
+
+            );
+
+
+        sections.forEach((section) => {
+
+            observer.observe(section);
+
+        });
+
+    </script>
+
+</body>
+  </html>
